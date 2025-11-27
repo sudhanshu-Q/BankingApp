@@ -3,6 +3,7 @@ package net.application.banking_app.dto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
+//Before DTO logic and annotations
 //@Data
 //@AllArgsConstructor
 //public class AccountDto {
