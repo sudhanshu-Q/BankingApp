@@ -3,6 +3,7 @@ package net.application.banking_app.service.impl;
 import net.application.banking_app.dto.AccountDto;
 import net.application.banking_app.entity.Account;
 import net.application.banking_app.entity.mapper.AccountMapper;
+import net.application.banking_app.exception.AccountException;
 import net.application.banking_app.repository.AccountRepository;
 import net.application.banking_app.service.AccountService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,7 +34,7 @@ public class AccountServiceImpl implements AccountService {
     public AccountDto getAccountById(Long id) {
 
         Account account=accountRepository.findById(id).
-                orElseThrow(()-> new RuntimeException("Account does not exist"));
+                orElseThrow(()-> new AccountException("Account does not exist"));
 
         return AccountMapper.mapToAccountDto(account);
     }
@@ -41,7 +42,7 @@ public class AccountServiceImpl implements AccountService {
     @Override
     public AccountDto deposit(Long id, double amount) {
         Account account=accountRepository.findById(id).
-                orElseThrow(()-> new RuntimeException("Account does not exist"));
+                orElseThrow(()-> new AccountException("Account does not exist"));
         double totalAmount= account.getBalance() + amount;
         account.setBalance(totalAmount);
         Account savedAccount=accountRepository.save(account);
@@ -51,10 +52,10 @@ public class AccountServiceImpl implements AccountService {
     @Override
     public AccountDto withdraw(Long id, double amount) {
         Account account=accountRepository.findById(id).
-                orElseThrow(()-> new RuntimeException("Account does not exist"));
+                orElseThrow(()-> new AccountException("Account does not exist"));
 
         if(account.getBalance()< amount){
-            throw new RuntimeException("Insufficient balance");
+            throw new AccountException("Insufficient balance");
         }
         double total= account.getBalance() - amount;
         account.setBalance(total);
@@ -73,7 +74,7 @@ public class AccountServiceImpl implements AccountService {
     @Override
     public void deleteAccount(Long id) {
         Account account=accountRepository.findById(id).
-                orElseThrow(()-> new RuntimeException("Account does not exist"));
+                orElseThrow(()-> new AccountException("Account does not exist"));
 
         accountRepository.deleteById(id);
 
